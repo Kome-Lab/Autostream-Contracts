@@ -1,0 +1,60 @@
+name: Trusted Contracts Preservation
+
+on:
+  workflow_dispatch:
+    inputs:
+      policy_version:
+        description: Approved policy on main
+        required: true
+        type: string
+      candidate_head:
+        description: Exact PR 1 head commit
+        required: true
+        type: string
+      candidate_base:
+        description: Exact PR 1 base commit
+        required: true
+        type: string
+      candidate_tree:
+        description: Exact PR 1 head tree
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: trusted-contracts-${{ github.ref }}-${{ inputs.policy_version }}-${{ inputs.candidate_head }}
+  cancel-in-progress: false
+
+jobs:
+  trusted-contract-preservation:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Check out the trusted workflow commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Compare approved Git objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POLICY_VERSION: ${{ inputs.policy_version }}
+          EXPECTED_HEAD: ${{ inputs.candidate_head }}
+          EXPECTED_BASE: ${{ inputs.candidate_base }}
+          EXPECTED_TREE: ${{ inputs.candidate_tree }}
+        run: python3 -B scripts/ci/trusted_preservation_workflow.py
+      - name: Preserve the trusted evaluation receipt
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: trusted-contracts-preservation-receipt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/trusted-contracts-preservation-receipt.json
+          if-no-files-found: error
+          retention-days: 14

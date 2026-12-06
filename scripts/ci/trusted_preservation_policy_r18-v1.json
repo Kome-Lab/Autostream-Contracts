@@ -1,0 +1,44 @@
+{
+  "version": "r18-v1",
+  "repository": "Kome-Lab/Autostream-Contracts",
+  "repository_id": 1277646412,
+  "pr_number": 1,
+  "head_ref": "codex/v3-evidence-contracts-20261112",
+  "base_ref": "v3-dev",
+  "prior_head": "4f0d5ff06062ec44910ceaaff6dc08447e5a6679",
+  "r18_commit": "d395f0e0e16bd60f858bd9df07d13d7de4f1b87d",
+  "expected_base": "2235c0da353922f322d4b02d824a51e07400027a",
+  "expected_head": "d395f0e0e16bd60f858bd9df07d13d7de4f1b87d",
+  "expected_tree": "682abcc66835b8cee9126f62f426e9cdd25644bd",
+  "mode": "candidate",
+  "changes": [
+    {
+      "path": "v3lifecycle/effectcontract/contract_test.go",
+      "status": "A",
+      "before_sha256": null,
+      "after_sha256": "b820b1ae4c8f741b953245359cbceb899572eb2e68db8e73a5debeaba3989ad3",
+      "mode": "100644"
+    },
+    {
+      "path": "v3lifecycle/effectcontract/identity.go",
+      "status": "A",
+      "before_sha256": null,
+      "after_sha256": "600d7755cccdaf59ca17fb49048409ba1cc9f4bf2d3bbb5de1aac713256541b0",
+      "mode": "100644"
+    },
+    {
+      "path": "v3lifecycle/effectcontract/result_query.go",
+      "status": "A",
+      "before_sha256": null,
+      "after_sha256": "6a83e4132dbd6d0806b94e7347ecbedef1140492d1f05e03a180ac817defcaf0",
+      "mode": "100644"
+    },
+    {
+      "path": "v3lifecycle/effectcontract/state.go",
+      "status": "A",
+      "before_sha256": null,
+      "after_sha256": "fbd7c4fd5d40b2fb92245ca771cc8f81db065e59566c21b933001e175e28a0cf",
+      "mode": "100644"
+    }
+  ]
+}
