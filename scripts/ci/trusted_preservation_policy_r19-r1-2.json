@@ -1,0 +1,86 @@
+{
+  "version": "r19-r1-2",
+  "repository": "Kome-Lab/Autostream-Contracts",
+  "repository_id": 1277646412,
+  "pr_number": 1,
+  "head_ref": "codex/v3-evidence-contracts-20261112",
+  "base_ref": "v3-dev",
+  "prior_head": "4f0d5ff06062ec44910ceaaff6dc08447e5a6679",
+  "r18_commit": "d395f0e0e16bd60f858bd9df07d13d7de4f1b87d",
+  "expected_base": "2235c0da353922f322d4b02d824a51e07400027a",
+  "expected_head": "a7a95d2b9d04e273d5efe82f0d7e4b2a86dc5b75",
+  "expected_tree": "4e1ca74d38912e244bec3449f9943b37f00abbe9",
+  "mode": "candidate",
+  "changes": [
+    {
+      "path": ".github/workflows/v3-evidence-ci.yml",
+      "status": "M",
+      "before_sha256": "e701efb8b0a85e3a74defd6c87ed198714a2c6349f5682f9a6b0d2e985f51b25",
+      "after_sha256": "47e60ec055e64d72e014254991eb402bb6954d27df06a4337a0ad7b1e8a1de43",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/ci/effectcontract-required-tests.json",
+      "status": "A",
+      "before_sha256": null,
+      "after_sha256": "691b7770a6e7e44301b563113ff04fc3aa6dbbec68c4080190872df40fca301d",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/ci/effectcontract_test_events.py",
+      "status": "A",
+      "before_sha256": null,
+      "after_sha256": "f1ae0e78894a39e7513afbe6860f1d7cb7867f8ccb7c5f720bd59465dcbdc925",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/ci/lifecycle_ci_test.py",
+      "status": "M",
+      "before_sha256": "7e24738707c51ea5ffdf03194c22ccc5245521627baaf8781b2cca4d2eb239d2",
+      "after_sha256": "5b707ee10d9ab5350071449d16f31190a16cf1765d512cbd5facb91e8b4957ef",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/ci/lifecycle_source_boundary.py",
+      "status": "M",
+      "before_sha256": "86901cbeefa5b1c7dfb56c7226a3470516eee44fcf2a9979439ab08eec68780b",
+      "after_sha256": "650e9bd45d4daf5cdce244c43e42a00e480512e882cb417ac6f9c0f6dbf0106b",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/ci/mediarelease_source_boundary.py",
+      "status": "M",
+      "before_sha256": "4fdf344e863730990e8fec6a57730626ec99e59efa86ff33f5e0f0ff7eeb34e0",
+      "after_sha256": "72671ce7f789ba21f5b4fc9366499339b375e7cbe1e8eb2069b59cd77d169053",
+      "mode": "100644"
+    },
+    {
+      "path": "v3lifecycle/effectcontract/contract_test.go",
+      "status": "A",
+      "before_sha256": null,
+      "after_sha256": "b820b1ae4c8f741b953245359cbceb899572eb2e68db8e73a5debeaba3989ad3",
+      "mode": "100644"
+    },
+    {
+      "path": "v3lifecycle/effectcontract/identity.go",
+      "status": "A",
+      "before_sha256": null,
+      "after_sha256": "600d7755cccdaf59ca17fb49048409ba1cc9f4bf2d3bbb5de1aac713256541b0",
+      "mode": "100644"
+    },
+    {
+      "path": "v3lifecycle/effectcontract/result_query.go",
+      "status": "A",
+      "before_sha256": null,
+      "after_sha256": "6a83e4132dbd6d0806b94e7347ecbedef1140492d1f05e03a180ac817defcaf0",
+      "mode": "100644"
+    },
+    {
+      "path": "v3lifecycle/effectcontract/state.go",
+      "status": "A",
+      "before_sha256": null,
+      "after_sha256": "fbd7c4fd5d40b2fb92245ca771cc8f81db065e59566c21b933001e175e28a0cf",
+      "mode": "100644"
+    }
+  ]
+}
