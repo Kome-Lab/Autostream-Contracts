@@ -1,0 +1,15 @@
+{
+  "version": "bootstrap-probe-v1",
+  "repository": "Kome-Lab/Autostream-Contracts",
+  "repository_id": 1277646412,
+  "pr_number": 1,
+  "head_ref": "codex/v3-evidence-contracts-20261112",
+  "base_ref": "v3-dev",
+  "prior_head": "4f0d5ff06062ec44910ceaaff6dc08447e5a6679",
+  "r18_commit": "d395f0e0e16bd60f858bd9df07d13d7de4f1b87d",
+  "expected_base": "2235c0da353922f322d4b02d824a51e07400027a",
+  "expected_head": "4f0d5ff06062ec44910ceaaff6dc08447e5a6679",
+  "expected_tree": "c3def2ff4285c0de862d0b50d083920124f04181",
+  "mode": "baseline",
+  "changes": []
+}
