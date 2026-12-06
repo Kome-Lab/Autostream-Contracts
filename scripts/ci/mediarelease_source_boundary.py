@@ -53,6 +53,23 @@ NEW_PATHS = frozenset(MOD_DIR + "/" + p for p in MODULE_FILES) | CI_PATHS | {OPE
 EXTENSION_PATHS = NEW_PATHS | set(CHARACTERIZATION) | {
     WORKFLOW, "scripts/ci/lifecycle_source_boundary.py", "scripts/ci/lifecycle_ci_test.py",
 }
+R19_POLICY_VERSION = "r19-r1-2"
+R19_POLICY_VERSION_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{0,31}")
+R19_WORKFLOW_BASELINE = "4f0d5ff06062ec44910ceaaff6dc08447e5a6679"
+R19_WORKFLOW_SUFFIX_SHA256 = "6da2c052fe6264b5e3bcc32f6cf8d5e6cd6e78035a7ad694e1ee652cfae13ad2"
+R19_CI_ADDITION_HASHES = {
+    "scripts/ci/effectcontract_test_events.py": "f1ae0e78894a39e7513afbe6860f1d7cb7867f8ccb7c5f720bd59465dcbdc925",
+    "scripts/ci/effectcontract-required-tests.json": "691b7770a6e7e44301b563113ff04fc3aa6dbbec68c4080190872df40fca301d",
+}
+R19_CI_ADDITIONS = frozenset(R19_CI_ADDITION_HASHES)
+R18_CI_TEST_BASELINE = "d395f0e0e16bd60f858bd9df07d13d7de4f1b87d"
+R19_TEST_CLASSES = ("EffectcontractPreservationGateTests", "EffectcontractEventGateTests")
+R18_SOURCE_HASHES = {
+    "v3lifecycle/effectcontract/identity.go": "600d7755cccdaf59ca17fb49048409ba1cc9f4bf2d3bbb5de1aac713256541b0",
+    "v3lifecycle/effectcontract/result_query.go": "6a83e4132dbd6d0806b94e7347ecbedef1140492d1f05e03a180ac817defcaf0",
+    "v3lifecycle/effectcontract/state.go": "fbd7c4fd5d40b2fb92245ca771cc8f81db065e59566c21b933001e175e28a0cf",
+    "v3lifecycle/effectcontract/contract_test.go": "b820b1ae4c8f741b953245359cbceb899572eb2e68db8e73a5debeaba3989ad3",
+}
 # Parsing supplied UTC values is deterministic. The AST gate checks time
 # selectors independently and denies access to timers and the process clock.
 ADDITIONAL_IMPORTS = frozenset(("crypto/sha256", "encoding/hex", "time"))
@@ -165,6 +182,15 @@ def check_workflow(repo: Path, workflow: bytes) -> None:
             "reviewed CI steps, conditions, commands or action pins changed")
 
 
+def check_r19_workflow(repo: Path, workflow: bytes, git) -> None:
+    previous = git(repo, "show", R19_WORKFLOW_BASELINE + ":" + WORKFLOW)
+    check_workflow(repo, previous)
+    require(workflow.startswith(previous), "previous workflow jobs or action pins changed")
+    suffix = workflow[len(previous):]
+    require(hashlib.sha256(suffix).hexdigest() == R19_WORKFLOW_SUFFIX_SHA256,
+            "R19 effectcontract CI job differs from the reviewed suffix")
+
+
 def regular_path(repo: Path, relative: str) -> Path:
     path = repo
     for part in Path(relative).parts:
@@ -174,7 +200,7 @@ def regular_path(repo: Path, relative: str) -> Path:
     return path
 
 
-def verify_pinned_paths(repo: Path, git) -> None:
+def verify_pinned_paths(repo: Path, git, *, extension_paths=EXTENSION_PATHS) -> None:
     # Preserve everything in the last reviewed tree except the three files
     # explicitly extended for this family. Check both staged and unstaged
     # source, and include untracked paths in the same scope check.
@@ -182,25 +208,76 @@ def verify_pinned_paths(repo: Path, git) -> None:
                  ("diff", "--cached", "--name-only", "--no-renames", "-z", BASELINE, "--"),
                  ("ls-files", "--others", "--exclude-standard", "-z")):
         for path in filter(None, git(repo, *args).decode().split("\0")):
-            require(path in EXTENSION_PATHS, "pinned source change outside extension: " + path)
+            require(path in extension_paths, "pinned source change outside extension: " + path)
     for item in filter(None, git(repo, "ls-files", "--stage", "-z").decode().split("\0")):
         metadata, path = item.split("\t", 1)
-        if path in EXTENSION_PATHS:
+        if path in extension_paths:
             # core.symlinks=false can check out a Git symlink as an ordinary
             # local file. Reject its index representation as well.
             mode, _, stage = metadata.split()
             require(mode == "100644" and stage == "0", "unexpected index mode/stage: " + path)
 
 
+def verify_r19_paths(repo: Path, git) -> None:
+    require(R19_POLICY_VERSION_PATTERN.fullmatch(R19_POLICY_VERSION) is not None,
+            "invalid R19 policy version")
+    extension_paths = EXTENSION_PATHS | frozenset(R18_SOURCE_HASHES) | R19_CI_ADDITIONS
+    verify_pinned_paths(repo, git, extension_paths=extension_paths)
+    for label, pins in (("R18 source", R18_SOURCE_HASHES), ("R19 CI addition", R19_CI_ADDITION_HASHES)):
+        for path, expected in pins.items():
+            current = regular_path(repo, path).read_bytes()
+            staged = git(repo, "show", ":" + path)
+            require(hashlib.sha256(current).hexdigest() == expected
+                    and hashlib.sha256(staged).hexdigest() == expected, label + " hash changed: " + path)
+
+
+def check_legacy_test_ast(r18_source: bytes, current_source: bytes) -> None:
+    expected = ast.parse(r18_source, type_comments=True)
+    actual = ast.parse(current_source, type_comments=True)
+
+    # The only change in a pre-existing method is how setUp loads the workflow.
+    workflow_tests = next(node for node in expected.body if isinstance(node, ast.ClassDef)
+                          and node.name == "MediaReleaseWorkflowGateTests")
+    setup = next(node for node in workflow_tests.body if isinstance(node, ast.FunctionDef)
+                 and node.name == "setUp")
+    setup.body[:1] = ast.parse(
+        'baseline = BOUNDARY.mediarelease.R19_WORKFLOW_BASELINE\n'
+        'self.workflow = BOUNDARY.git(REPO, "show", baseline + ":" + BOUNDARY.WORKFLOW)\n'
+    ).body
+
+    mock_import = ast.dump(ast.parse("from unittest import mock").body[0])
+    import_pos = next(i for i, node in enumerate(expected.body) if ast.dump(node) == mock_import)
+    expected.body.insert(import_pos + 1, ast.parse("import effectcontract_test_events as EFFECT").body[0])
+
+    # Both added test classes belong immediately before the existing entrypoint.
+    # Their bodies may add undecorated test methods, without class-body setup.
+    additions = actual.body[-3:-1]
+    require(len(additions) == len(R19_TEST_CLASSES), "missing R19 fixture test classes")
+    for node, name in zip(additions, R19_TEST_CLASSES):
+        header = ast.parse(f"class {name}(unittest.TestCase): pass").body[0]
+        require(isinstance(node, ast.ClassDef), "invalid R19 fixture test class: " + name)
+        methods = node.body
+        node.body = header.body
+        require(ast.dump(node) == ast.dump(header), "invalid R19 fixture test class: " + name)
+        require(all(isinstance(method, ast.FunctionDef) and not method.decorator_list
+                    and not method.args.defaults and not any(method.args.kw_defaults)
+                    and method.returns is None and not getattr(method, "type_params", ())
+                    and all(not isinstance(arg, ast.arg) or arg.annotation is None
+                            for arg in ast.walk(method.args)) for method in methods),
+                "unexpected R19 fixture class-level code: " + name)
+        node.body = methods
+    expected.body[-1:-1] = additions
+    require(ast.dump(actual) == ast.dump(expected), "R18 CI test AST differs outside the approved R19 changes")
+
+
 def check_legacy_tests(repo: Path, git) -> None:
     path = "scripts/ci/lifecycle_ci_test.py"
-    old = ast.parse(git(repo, "show", BASELINE + ":" + path))
-    current = ast.parse(regular_path(repo, path).read_bytes())
-    for node in old.body:
-        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
-            same_name = [n for n in current.body if isinstance(n, type(node)) and n.name == node.name]
-            require(len(same_name) == 1 and ast.dump(same_name[0]) == ast.dump(node),
-                    "previous CI boundary/event tests changed: " + node.name)
+    old = git(repo, "show", R18_CI_TEST_BASELINE + ":" + path)
+    current = regular_path(repo, path).read_bytes()
+    staged = git(repo, "show", ":" + path)
+    check_legacy_test_ast(old, current)
+    if staged != current:
+        check_legacy_test_ast(old, staged)
 
 
 def check_characterization_delta(relative: str, baseline_bytes: bytes, candidate_bytes: bytes) -> None:

@@ -7,6 +7,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import effectcontract_test_events as EFFECT
+
 SPEC = importlib.util.spec_from_file_location("lifecycle_test_events", Path(__file__).with_name("lifecycle_test_events.py"))
 CHECK = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CHECK)
@@ -365,7 +367,8 @@ class MediaReleaseCharacterizationGateTests(unittest.TestCase):
 
 class MediaReleaseWorkflowGateTests(unittest.TestCase):
     def setUp(self):
-        self.workflow = (REPO / BOUNDARY.WORKFLOW).read_bytes().replace(b"\r\n", b"\n")
+        baseline = BOUNDARY.mediarelease.R19_WORKFLOW_BASELINE
+        self.workflow = BOUNDARY.git(REPO, "show", baseline + ":" + BOUNDARY.WORKFLOW)
         self.header = ("  " + MEDIA_JOB + ":").encode("ascii")
         self.assertEqual(self.workflow.count(b"\n" + self.header + b"\n"), 1)
         self.old, _, self.job_body = self.workflow.partition(b"\n" + self.header + b"\n")
@@ -535,6 +538,248 @@ class MediaReleaseEventGateTests(unittest.TestCase):
             path.write_text('{"Action":"skip","Action":"pass","Package":"test"}\n', encoding="utf-8")
             with self.assertRaises(ValueError):
                 self.gate.read_events(path)
+
+
+class EffectcontractPreservationGateTests(unittest.TestCase):
+    def test_wrapped_policy_preserves_existing_jobs_and_requires_the_exact_new_job(self):
+        gate = BOUNDARY.mediarelease
+        previous = BOUNDARY.git(REPO, "show", gate.R19_WORKFLOW_BASELINE + ":" + BOUNDARY.WORKFLOW)
+        workflow = (REPO / BOUNDARY.WORKFLOW).read_bytes().replace(b"\r\n", b"\n")
+        gate.check_r19_workflow(REPO, workflow, BOUNDARY.git)
+        changed_job = workflow.replace(b"go-version: '1.26.11'", b"go-version: '1.26.10'")
+        changed_previous = workflow.replace(b"  v3-evidence-checks:", b"  v3-evidence-other:")
+        for change in (previous, changed_job, changed_previous):
+            self.assertNotEqual(change, workflow)
+            with self.subTest(bytes=len(change)), self.assertRaises(ValueError):
+                gate.check_r19_workflow(REPO, change, BOUNDARY.git)
+
+    def test_same_r18_path_cannot_supply_different_bytes(self):
+        gate = BOUNDARY.mediarelease
+        path = "v3lifecycle/effectcontract/identity.go"
+        gate.verify_r19_paths(REPO, BOUNDARY.git)
+
+        def changed_blob(repo, *args):
+            data = BOUNDARY.git(repo, *args)
+            return data + b"\n" if args == ("show", ":" + path) else data
+
+        with self.assertRaisesRegex(ValueError, "R18 source hash changed"):
+            gate.verify_r19_paths(REPO, changed_blob)
+
+
+
+    def test_r19_policy_identifier_has_the_trusted_shape(self):
+        gate = BOUNDARY.mediarelease
+        self.assertEqual(gate.R19_POLICY_VERSION, "r19-r1-2")
+        self.assertLessEqual(len(gate.R19_POLICY_VERSION), 32)
+        self.assertIsNotNone(gate.R19_POLICY_VERSION_PATTERN.fullmatch(gate.R19_POLICY_VERSION))
+        for invalid in ("r19-r1/2", "R19-r1-2", "-r19-r1-2", "r" * 33):
+            with self.subTest(version=invalid):
+                self.assertIsNone(gate.R19_POLICY_VERSION_PATTERN.fullmatch(invalid))
+
+    def test_r19_ci_addition_pins_fail_closed(self):
+        gate = BOUNDARY.mediarelease
+        checker = "scripts/ci/effectcontract_test_events.py"
+        inventory = "scripts/ci/effectcontract-required-tests.json"
+        baseline = {name: (REPO / name).read_bytes()
+                    for name in gate.R18_SOURCE_HASHES.keys() | gate.R19_CI_ADDITION_HASHES.keys()}
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            indexed = dict(baseline)
+            moved = "scripts/ci/effectcontract-renamed.json"
+
+            def restore():
+                for name, data in baseline.items():
+                    path = repo / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+                (repo / moved).unlink(missing_ok=True)
+                indexed.clear()
+                indexed.update(baseline)
+
+            def run_gate(mode="100644", changed=()):
+                def git(repo, *args):
+                    if args[0] == "diff":
+                        self.assertIn("--no-renames", args)
+                        return b"".join(name.encode() + b"\0" for name in changed)
+                    if args[:2] == ("ls-files", "--others"):
+                        return b""
+                    if args[:2] == ("ls-files", "--stage"):
+                        return b"".join(
+                            f"{mode if name == checker else '100644'} {'a' * 40} 0\t{name}\0".encode()
+                            for name in indexed
+                        )
+                    self.assertEqual(args[0], "show")
+                    name = args[1].removeprefix(":")
+                    if name not in indexed:
+                        raise ValueError("file missing from fixture index")
+                    return indexed[name]
+
+                gate.verify_r19_paths(repo, git)
+
+            restore()
+            run_gate()
+            for name in (checker, inventory):
+                for location in ("both", "index", "working tree"):
+                    with self.subTest(name=name, location=location):
+                        restore()
+                        changed = bytes((baseline[name][0] ^ 1,)) + baseline[name][1:]
+                        self.assertEqual(sum(x != y for x, y in zip(changed, baseline[name])), 1)
+                        if location != "index":
+                            (repo / name).write_bytes(changed)
+                        if location != "working tree":
+                            indexed[name] = changed
+                        with self.assertRaisesRegex(ValueError, "R19 CI addition hash changed"):
+                            run_gate()
+
+            restore()
+            with self.assertRaisesRegex(ValueError, "unexpected index mode/stage"):
+                run_gate(mode="100755")
+            (repo / checker).unlink()
+            with self.assertRaisesRegex(ValueError, "regular file required"):
+                run_gate()
+            restore()
+            indexed.pop(checker)
+            with self.assertRaisesRegex(ValueError, "file missing from fixture index"):
+                run_gate()
+            restore()
+            (repo / inventory).rename(repo / moved)
+            with self.assertRaisesRegex(ValueError, "outside extension"):
+                run_gate(changed=(inventory, moved))
+            restore()
+            (repo / moved).write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "outside extension"):
+                run_gate(changed=(moved,))
+            for attribute in ("is_symlink", "is_junction"):
+                with self.subTest(link=attribute):
+                    original = getattr(Path, attribute)
+                    with mock.patch.object(Path, attribute, lambda p: p == repo / checker or original(p)):
+                        with self.assertRaisesRegex(ValueError, "link forbidden"):
+                            run_gate()
+
+    def test_r18_test_ast_allows_only_the_reviewed_r19_delta(self):
+        import ast
+
+        gate = BOUNDARY.mediarelease
+        target = "scripts/ci/lifecycle_ci_test.py"
+        old = BOUNDARY.git(REPO, "show", gate.R18_CI_TEST_BASELINE + ":" + target)
+        approved = Path(__file__).read_bytes()
+        gate.check_legacy_test_ast(old, approved)
+        parsed = ast.parse(approved)
+        self.assertEqual([node.name for node in parsed.body[-3:-1]],
+                         list(gate.R19_TEST_CLASSES))
+
+        for label, old_text, new_text in (
+            ("R18 import removal", b"import shutil\n", b""),
+            ("R18 import change", b"import shutil\n", b"import shutil as files\n"),
+            ("unknown import", b"import tempfile\n", b"import tempfile\nimport collections\n"),
+            ("module statement", b"import tempfile\n", b"import tempfile\nvalue = 1\n"),
+            ("unknown class addition", b"\nclass EffectcontractPreservationGateTests(",
+             b"\nclass ExtraGateTests(unittest.TestCase): pass\n\nclass EffectcontractPreservationGateTests("),
+            ("unknown class replacement", b'\nclass EffectcontractEventGateTests(', b'\nclass ExtraGateTests('),
+            ("existing method change", b"def test_complete_media_inventory_passes(self):",
+             b"def test_changed_media_inventory_passes(self):"),
+            ("unrelated setUp change", b"baseline = BOUNDARY.mediarelease.R19_WORKFLOW_BASELINE",
+             b"baseline = BOUNDARY.mediarelease.BASELINE"),
+            ("unexpected executable addition", b'\nclass EffectcontractEventGateTests(unittest.TestCase):',
+             b'\nclass EffectcontractEventGateTests(unittest.TestCase):\n    body_value = 1'),
+        ):
+            with self.subTest(mutation=label):
+                candidate = approved.replace(old_text, new_text, 1)
+                self.assertNotEqual(candidate, approved)
+                with self.assertRaises(ValueError):
+                    gate.check_legacy_test_ast(old, candidate)
+
+        for kind, name in ((ast.ClassDef, "MediaReleaseWorkflowGateTests"),
+                           (ast.FunctionDef, "complete_events")):
+            with self.subTest(removed=name):
+                changed = ast.parse(approved)
+                index = next(i for i, node in enumerate(changed.body)
+                             if isinstance(node, kind) and node.name == name)
+                del changed.body[index]
+                with self.assertRaises(ValueError):
+                    gate.check_legacy_test_ast(old, ast.unparse(changed).encode())
+
+        changed = ast.parse(approved)
+        workflow = next(node for node in changed.body if isinstance(node, ast.ClassDef)
+                        and node.name == "MediaReleaseWorkflowGateTests")
+        workflow.body[1], workflow.body[2] = workflow.body[2], workflow.body[1]
+        with self.assertRaisesRegex(ValueError, "R18 CI test AST differs"):
+            gate.check_legacy_test_ast(old, ast.unparse(changed).encode())
+
+    def test_unapproved_r18_test_index_cannot_hide_behind_approved_worktree(self):
+        gate = BOUNDARY.mediarelease
+        path = "scripts/ci/lifecycle_ci_test.py"
+
+        def indexed(repo, *args):
+            data = BOUNDARY.git(repo, *args)
+            if args == ("show", ":" + path):
+                return data.replace(b"import shutil\n", b"import shutil as files\n", 1)
+            return data
+
+        gate.check_legacy_tests(REPO, BOUNDARY.git)
+        with self.assertRaisesRegex(ValueError, "R18 CI test AST differs"):
+            gate.check_legacy_tests(REPO, indexed)
+
+
+class EffectcontractEventGateTests(unittest.TestCase):
+    def setUp(self):
+        self.inventory = json.loads(Path(__file__).with_name("effectcontract-required-tests.json").read_text(
+            encoding="utf-8"
+        ))
+        self.events = [{"Action": "start", "Package": EFFECT.PACKAGE}]
+        for action, names in (("run", self.inventory["tests"]), ("pass", reversed(self.inventory["tests"]))):
+            self.events.extend({"Action": action, "Package": EFFECT.PACKAGE, "Test": name} for name in names)
+        self.events.append({"Action": "pass", "Package": EFFECT.PACKAGE})
+
+    def test_complete_effectcontract_execution_is_required(self):
+        summary = EFFECT.verify_events(self.events, self.inventory)
+        self.assertEqual(
+            {name: summary[name] for name in ("cases", "contrasts", "contrast_leaves", "named", "leaves")},
+            {"cases": 118, "contrasts": 47, "contrast_leaves": 48, "named": 387, "leaves": 318},
+        )
+        self.assertEqual(summary["pass"], 318)
+
+    def test_missing_duplicate_failed_skipped_or_substituted_contrast_is_rejected(self):
+        contrast = self.inventory["contrasts"][0]["paths"][0]
+        index = next(i for i, e in enumerate(self.events) if e.get("Test") == contrast and e["Action"] == "pass")
+        previous, result, remaining = self.events[:index], self.events[index], self.events[index + 1:]
+        for replacement in ([], [result, result], [dict(result, Action="fail")],
+                            [dict(result, Action="skip")], [dict(result, Package=CHECK.MODULE)]):
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                EFFECT.verify_events(previous + replacement + remaining, self.inventory)
+
+
+
+    def test_each_contrast_identity_is_fixed_without_reclassifying_event_results(self):
+        gate = BOUNDARY.mediarelease
+        path = "scripts/ci/effectcontract-required-tests.json"
+        approved = (REPO / path).read_bytes()
+        self.assertEqual((json.dumps(self.inventory, indent=2) + "\n").encode(), approved)
+        baseline = EFFECT.verify_events(self.events, self.inventory)
+        gate.verify_r19_paths(REPO, BOUNDARY.git)
+
+        alternate = "TestContractFixtures/C1-19/bridge-variants/"
+        checked = 0
+        for index, original in enumerate(self.inventory["contrasts"]):
+            with self.subTest(case=original["case"], contrast=original["contrast"]):
+                records = self.inventory["contrasts"].copy()
+                records[index] = {"case": "C1-19", "contrast": "bridge-variants",
+                                  "paths": [alternate + leaf for leaf in ("before", "crossing")]
+                                  [:len(original["paths"])]}
+                variant = dict(self.inventory, contrasts=records)
+                raw = (json.dumps(variant, indent=2) + "\n").encode()
+                self.assertNotEqual(raw, approved)
+                self.assertEqual(EFFECT.verify_events(self.events, variant), baseline)
+
+                def staged(repo, *args):
+                    if args == ("show", ":" + path):
+                        return raw
+                    return BOUNDARY.git(repo, *args)
+
+                with self.assertRaisesRegex(ValueError, "R19 CI addition hash changed"):
+                    gate.verify_r19_paths(REPO, staged)
+                checked += 1
+        self.assertEqual(checked, 47)
 
 
 if __name__ == "__main__":

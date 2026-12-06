@@ -287,3 +287,69 @@ jobs:
           git diff --exit-code HEAD -- .
           printf 'CI_VERIFIED_COMMIT=%s\n' "$(git rev-parse HEAD)"
           printf 'CI_VERIFIED_TREE=%s\n' "$(git rev-parse 'HEAD^{tree}')"
+
+  v3-effectcontract-toolchain-checks:
+    name: v3-effectcontract-toolchain-checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: v3lifecycle
+        shell: bash
+    steps:
+      - name: Checkout exact effectcontract candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify candidate checkout
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CANDIDATE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          printf 'CI_CANDIDATE_BASE=%s\n' "$CANDIDATE_BASE"
+          printf 'CI_CHECKOUT_COMMIT=%s\n' "$(git rev-parse HEAD)"
+          printf 'CI_CHECKOUT_TREE=%s\n' "$(git rev-parse 'HEAD^{tree}')"
+      - name: Set up minimum Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version: '1.26.5'
+          check-latest: false
+          cache: false
+      - name: Verify effectcontract fixtures on Go 1.26.5
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.26.5
+          test "$(go env GOWORK)" = off
+          test "$(awk '$1 == "go" { print $2 }' go.mod)" = 1.26.5
+          test "$(go list -m all)" = github.com/Kome-Lab/Autostream-Contracts/v3lifecycle
+          go version
+          events="$RUNNER_TEMP/effectcontract-go1.26.5.json"
+          go test -mod=readonly -p 1 -count=1 -json ./effectcontract | tee "$events"
+          python3 -B ../scripts/ci/effectcontract_test_events.py "$events" ../scripts/ci/effectcontract-required-tests.json
+      - name: Set up current Go patch
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version: '1.26.11'
+          check-latest: false
+          cache: false
+      - name: Verify effectcontract fixtures on Go 1.26.11
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.26.11
+          test "$(go env GOWORK)" = off
+          test "$(go list -m all)" = github.com/Kome-Lab/Autostream-Contracts/v3lifecycle
+          go version
+          events="$RUNNER_TEMP/effectcontract-go1.26.11.json"
+          go test -mod=readonly -p 1 -count=1 -json ./effectcontract | tee "$events"
+          python3 -B ../scripts/ci/effectcontract_test_events.py "$events" ../scripts/ci/effectcontract-required-tests.json
+      - name: Verify checkout and module pins after tests
+        run: |
+          set -euo pipefail
+          git diff --exit-code HEAD -- ../go.mod ../go.sum ../v3evidence/go.mod ../v3evidence/go.sum go.mod go.sum ../v3mediarelease/go.mod ../v3mediarelease/go.sum effectcontract
+          printf 'CI_VERIFIED_COMMIT=%s\n' "$(git rev-parse HEAD)"
+          printf 'CI_VERIFIED_TREE=%s\n' "$(git rev-parse 'HEAD^{tree}')"

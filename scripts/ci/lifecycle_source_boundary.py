@@ -70,7 +70,8 @@ def git(repo: Path, *args: str) -> bytes:
 
 def allowed_change(path: str) -> bool:
     return (path == WORKFLOW or path in SCRIPTS or path.startswith("v3lifecycle/")
-            or path in mediarelease.NEW_PATHS or path in mediarelease.CHARACTERIZATION)
+            or path in mediarelease.NEW_PATHS or path in mediarelease.CHARACTERIZATION
+            or path in mediarelease.R19_CI_ADDITIONS)
 
 
 def mask_go_noncode(text: str, preserve_strings: bool) -> str:
@@ -151,7 +152,7 @@ def verify(repo: Path) -> dict:
     for relative in filter(None, changed + untracked):
         if not allowed_change(relative):
             raise ValueError(f"out-of-scope change: {relative}")
-    mediarelease.verify_pinned_paths(repo, git)
+    mediarelease.verify_r19_paths(repo, git)
     mediarelease.check_legacy_tests(repo, git)
     legacy_openapi = mediarelease.check_characterization(repo, git)
     baseline_workflow = git(repo, "show", BASELINE + ":" + WORKFLOW)
@@ -160,7 +161,7 @@ def verify(repo: Path) -> dict:
         raise ValueError("existing workflow/job/steps/pins were altered")
     if workflow[len(baseline_workflow):].count(b"  v3-lifecycle-contract-checks:") != 1:
         raise ValueError("exactly one appended lifecycle job required")
-    mediarelease.check_workflow(repo, workflow)
+    mediarelease.check_r19_workflow(repo, workflow, git)
     # The workflow prefix and the two reviewed registry deltas were checked
     # separately. Other pre-IU-CC-01 files must still match the baseline.
     old_changes = [p for p in filter(None, changed) if p != WORKFLOW and
@@ -191,7 +192,7 @@ def verify(repo: Path) -> dict:
     for relative in sorted(SCRIPTS):
         check_source(repo / relative, relative)
     checked.extend(mediarelease.verify_module(repo, check_source))
-    for relative in sorted(mediarelease.CI_PATHS | {mediarelease.OPENAPI}):
+    for relative in sorted(mediarelease.CI_PATHS | mediarelease.R19_CI_ADDITIONS | {mediarelease.OPENAPI}):
         path = mediarelease.regular_path(repo, relative)
         check_source(path, relative)
         if relative == mediarelease.OPENAPI:
@@ -215,6 +216,7 @@ def verify(repo: Path) -> dict:
         "baseline_source_api_enums_module_pins": "UNCHANGED",
         "existing_workflow": "UNCHANGED_PREFIX", "pure_import_allowlist": sorted(PURE_IMPORTS),
         "mediarelease_baseline": mediarelease.BASELINE,
+        "preservation_policy": mediarelease.R19_POLICY_VERSION,
         "legacy_openapi_sources_and_normalized_fixtures": legacy_openapi,
         "reviewed_characterization_registry_changes": list(mediarelease.CHARACTERIZATION),
         "mediarelease_pure_imports": sorted(PURE_IMPORTS | mediarelease.ADDITIONAL_IMPORTS),
