@@ -1,0 +1,843 @@
+{
+  "cases": {
+    "C1-01": "TestContractFixtures/C1-01",
+    "C1-02": "TestContractFixtures/C1-02",
+    "C1-03": "TestContractFixtures/C1-03",
+    "C1-04": "TestContractFixtures/C1-04",
+    "C1-05": "TestContractFixtures/C1-05",
+    "C1-06": "TestContractFixtures/C1-06",
+    "C1-07": "TestContractFixtures/C1-07",
+    "C1-08": "TestContractFixtures/C1-08",
+    "C1-09": "TestContractFixtures/C1-09",
+    "C1-10": "TestContractFixtures/C1-10",
+    "C1-11": "TestContractFixtures/C1-11",
+    "C1-12": "TestContractFixtures/C1-12",
+    "C1-13": "TestContractFixtures/C1-13",
+    "C1-14": "TestContractFixtures/C1-14",
+    "C1-15": "TestContractFixtures/C1-15",
+    "C1-16": "TestContractFixtures/C1-16",
+    "C1-17": "TestContractFixtures/C1-17",
+    "C1-18": "TestContractFixtures/C1-18",
+    "C1-19": "TestContractFixtures/C1-19",
+    "C1-20": "TestContractFixtures/C1-20",
+    "C1-21": "TestContractFixtures/C1-21",
+    "C1-22": "TestContractFixtures/C1-22",
+    "C1-23": "TestContractFixtures/C1-23",
+    "C1-24": "TestContractFixtures/C1-24",
+    "C1-25": "TestContractFixtures/C1-25",
+    "C1-26": "TestContractFixtures/C1-26",
+    "C1-27": "TestContractFixtures/C1-27",
+    "C1-28": "TestContractFixtures/C1-28",
+    "C1-29": "TestContractFixtures/C1-29",
+    "C1-30": "TestContractFixtures/C1-30",
+    "C1-31": "TestContractFixtures/C1-31",
+    "C1-32": "TestContractFixtures/C1-32",
+    "C1-33": "TestContractFixtures/C1-33",
+    "C1-34": "TestContractFixtures/C1-34",
+    "C1-35": "TestContractFixtures/C1-35",
+    "C1-36": "TestContractFixtures/C1-36",
+    "IF-01": "TestContractFixtures/IF-01",
+    "IF-02": "TestContractFixtures/IF-02",
+    "IF-03": "TestContractFixtures/IF-03",
+    "IF-04": "TestContractFixtures/IF-04",
+    "IF-05": "TestContractFixtures/IF-05",
+    "IF-06": "TestContractFixtures/IF-06",
+    "IF-07": "TestContractFixtures/IF-07",
+    "IF-08": "TestContractFixtures/IF-08",
+    "IF-09": "TestContractFixtures/IF-09",
+    "IF-10": "TestContractFixtures/IF-10",
+    "IF-11": "TestContractFixtures/IF-11",
+    "IF-12": "TestContractFixtures/IF-12",
+    "IF-13": "TestContractFixtures/IF-13",
+    "IF-14": "TestContractFixtures/IF-14",
+    "IF-15": "TestContractFixtures/IF-15",
+    "IF-16": "TestContractFixtures/IF-16",
+    "IF-17": "TestContractFixtures/IF-17",
+    "IF-18": "TestContractFixtures/IF-18",
+    "IF-19": "TestContractFixtures/IF-19",
+    "IF-20": "TestContractFixtures/IF-20",
+    "IF-21": "TestContractFixtures/IF-21",
+    "IF-22": "TestContractFixtures/IF-22",
+    "IF-23": "TestContractFixtures/IF-23",
+    "IF-24": "TestContractFixtures/IF-24",
+    "IF-25": "TestContractFixtures/IF-25",
+    "IF-26": "TestContractFixtures/IF-26",
+    "IF-27": "TestContractFixtures/IF-27",
+    "IF-28": "TestContractFixtures/IF-28",
+    "RQ-01": "TestContractFixtures/RQ-01",
+    "RQ-02": "TestContractFixtures/RQ-02",
+    "RQ-03": "TestContractFixtures/RQ-03",
+    "RQ-04": "TestContractFixtures/RQ-04",
+    "RQ-05": "TestContractFixtures/RQ-05",
+    "RQ-06": "TestContractFixtures/RQ-06",
+    "RQ-07": "TestContractFixtures/RQ-07",
+    "RQ-08": "TestContractFixtures/RQ-08",
+    "RQ-09": "TestContractFixtures/RQ-09",
+    "RQ-10": "TestContractFixtures/RQ-10",
+    "RQ-11": "TestContractFixtures/RQ-11",
+    "RQ-12": "TestContractFixtures/RQ-12",
+    "RQ-13": "TestContractFixtures/RQ-13",
+    "RQ-14": "TestContractFixtures/RQ-14",
+    "RQ-15": "TestContractFixtures/RQ-15",
+    "RQ-16": "TestContractFixtures/RQ-16",
+    "RQ-17": "TestContractFixtures/RQ-17",
+    "RQ-18": "TestContractFixtures/RQ-18",
+    "RQ-19": "TestContractFixtures/RQ-19",
+    "RQ-20": "TestContractFixtures/RQ-20",
+    "RQ-21": "TestContractFixtures/RQ-21",
+    "RQ-22": "TestContractFixtures/RQ-22",
+    "RQ-23": "TestContractFixtures/RQ-23",
+    "RQ-24": "TestContractFixtures/RQ-24",
+    "RQ-25": "TestContractFixtures/RQ-25",
+    "RQ-26": "TestContractFixtures/RQ-26",
+    "RQ-27": "TestContractFixtures/RQ-27",
+    "RQ-28": "TestContractFixtures/RQ-28",
+    "UH-01": "TestContractFixtures/UH-01",
+    "UH-02": "TestContractFixtures/UH-02",
+    "UH-03": "TestContractFixtures/UH-03",
+    "UH-04": "TestContractFixtures/UH-04",
+    "UH-05": "TestContractFixtures/UH-05",
+    "UH-06": "TestContractFixtures/UH-06",
+    "UH-07": "TestContractFixtures/UH-07",
+    "UH-08": "TestContractFixtures/UH-08",
+    "UH-09": "TestContractFixtures/UH-09",
+    "UH-10": "TestContractFixtures/UH-10",
+    "UH-11": "TestContractFixtures/UH-11",
+    "UH-12": "TestContractFixtures/UH-12",
+    "UH-13": "TestContractFixtures/UH-13",
+    "UH-14": "TestContractFixtures/UH-14",
+    "UH-15": "TestContractFixtures/UH-15",
+    "UH-16": "TestContractFixtures/UH-16",
+    "UH-17": "TestContractFixtures/UH-17",
+    "UH-18": "TestContractFixtures/UH-18",
+    "UH-19": "TestContractFixtures/UH-19",
+    "UH-20": "TestContractFixtures/UH-20",
+    "UH-21": "TestContractFixtures/UH-21",
+    "UH-22": "TestContractFixtures/UH-22",
+    "UH-23": "TestContractFixtures/UH-23",
+    "UH-24": "TestContractFixtures/UH-24",
+    "UH-25": "TestContractFixtures/UH-25",
+    "UH-26": "TestContractFixtures/UH-26"
+  },
+  "contrasts": [
+    {
+      "case": "C1-19",
+      "contrast": "same-after",
+      "paths": [
+        "TestContractFixtures/C1-19/same-after"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "same-at",
+      "paths": [
+        "TestContractFixtures/C1-19/same-at"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "same-before",
+      "paths": [
+        "TestContractFixtures/C1-19/same-before"
+      ]
+    },
+    {
+      "case": "C1-06",
+      "contrast": "terminal-only-proven-before",
+      "paths": [
+        "TestContractFixtures/C1-06/terminal-only-proven-before"
+      ]
+    },
+    {
+      "case": "C1-16",
+      "contrast": "terminal-only-unordered",
+      "paths": [
+        "TestContractFixtures/C1-16/terminal-only-unordered"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "unlinked-candidate",
+      "paths": [
+        "TestContractFixtures/C1-19/unlinked-candidate"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "contradictory-bounds",
+      "paths": [
+        "TestContractFixtures/C1-19/contradictory-bounds"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "unbridged",
+      "paths": [
+        "TestContractFixtures/C1-19/unbridged"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "exact-duplicate",
+      "paths": [
+        "TestContractFixtures/C1-19/exact-duplicate"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "reordered",
+      "paths": [
+        "TestContractFixtures/C1-19/reordered"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "conflicting-ref",
+      "paths": [
+        "TestContractFixtures/C1-19/conflicting-ref"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "confirmed-conflict-over-unknown",
+      "paths": [
+        "TestContractFixtures/C1-19/confirmed-conflict-over-unknown"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "duplicate-ref-one-verified-bridge",
+      "paths": [
+        "TestContractFixtures/C1-19/duplicate-ref-one-verified-bridge"
+      ]
+    },
+    {
+      "case": "C1-19",
+      "contrast": "duplicate-ref-inconsistent-bridges",
+      "paths": [
+        "TestContractFixtures/C1-19/duplicate-ref-inconsistent-bridges"
+      ]
+    },
+    {
+      "case": "C1-05",
+      "contrast": "no-n0-failed",
+      "paths": [
+        "TestContractFixtures/C1-05/no-n0-failed"
+      ]
+    },
+    {
+      "case": "C1-05",
+      "contrast": "independent-n0-compatible",
+      "paths": [
+        "TestContractFixtures/C1-05/independent-n0-compatible"
+      ]
+    },
+    {
+      "case": "C1-05",
+      "contrast": "same-attempt-contradiction",
+      "paths": [
+        "TestContractFixtures/C1-05/same-attempt-contradiction"
+      ]
+    },
+    {
+      "case": "C1-05",
+      "contrast": "incomparable",
+      "paths": [
+        "TestContractFixtures/C1-05/incomparable"
+      ]
+    },
+    {
+      "case": "C1-05",
+      "contrast": "separate-attempt",
+      "paths": [
+        "TestContractFixtures/C1-05/separate-attempt"
+      ]
+    },
+    {
+      "case": "C1-05",
+      "contrast": "ordinary-failure",
+      "paths": [
+        "TestContractFixtures/C1-05/ordinary-failure"
+      ]
+    },
+    {
+      "case": "C1-05",
+      "contrast": "same-attempt-inclusive-edge",
+      "paths": [
+        "TestContractFixtures/C1-05/same-attempt-inclusive-edge"
+      ]
+    },
+    {
+      "case": "C1-05",
+      "contrast": "later-start-fenced",
+      "paths": [
+        "TestContractFixtures/C1-05/later-start-fenced"
+      ]
+    },
+    {
+      "case": "C1-05",
+      "contrast": "later-start-outside-qualified-fence",
+      "paths": [
+        "TestContractFixtures/C1-05/later-start-outside-qualified-fence/no-fence",
+        "TestContractFixtures/C1-05/later-start-outside-qualified-fence/end-before-start"
+      ]
+    },
+    {
+      "case": "C1-15",
+      "contrast": "first-parent-unknown",
+      "paths": [
+        "TestContractFixtures/C1-15/first-parent-unknown"
+      ]
+    },
+    {
+      "case": "C1-33",
+      "contrast": "same-qc-unknown-with-read",
+      "paths": [
+        "TestContractFixtures/C1-33/same-qc-unknown-with-read"
+      ]
+    },
+    {
+      "case": "C1-33",
+      "contrast": "same-qc-unknown-no-read",
+      "paths": [
+        "TestContractFixtures/C1-33/same-qc-unknown-no-read"
+      ]
+    },
+    {
+      "case": "C1-33",
+      "contrast": "same-qc-consumed",
+      "paths": [
+        "TestContractFixtures/C1-33/same-qc-consumed"
+      ]
+    },
+    {
+      "case": "C1-33",
+      "contrast": "same-qc-retry-qualified",
+      "paths": [
+        "TestContractFixtures/C1-33/same-qc-retry-qualified"
+      ]
+    },
+    {
+      "case": "C1-33",
+      "contrast": "same-qc-retry-no-fence",
+      "paths": [
+        "TestContractFixtures/C1-33/same-qc-retry-no-fence"
+      ]
+    },
+    {
+      "case": "C1-24",
+      "contrast": "same-qc-proven-terminal",
+      "paths": [
+        "TestContractFixtures/C1-24/same-qc-proven-terminal"
+      ]
+    },
+    {
+      "case": "UH-20",
+      "contrast": "closed-policy-unproven",
+      "paths": [
+        "TestContractFixtures/UH-20/closed-policy-unproven"
+      ]
+    },
+    {
+      "case": "C1-23",
+      "contrast": "parent-binding-missing",
+      "paths": [
+        "TestContractFixtures/C1-23/parent-binding-missing"
+      ]
+    },
+    {
+      "case": "C1-23",
+      "contrast": "wrong-acquisition-binding",
+      "paths": [
+        "TestContractFixtures/C1-23/wrong-acquisition-binding"
+      ]
+    },
+    {
+      "case": "C1-33",
+      "contrast": "same-qc-unknown-parent-confirmed",
+      "paths": [
+        "TestContractFixtures/C1-33/same-qc-unknown-parent-confirmed"
+      ]
+    },
+    {
+      "case": "UH-22",
+      "contrast": "replacement-with-unresolved-predecessor",
+      "paths": [
+        "TestContractFixtures/UH-22/replacement-with-unresolved-predecessor"
+      ]
+    },
+    {
+      "case": "UH-22",
+      "contrast": "replacement-with-unknown-continuity",
+      "paths": [
+        "TestContractFixtures/UH-22/replacement-with-unknown-continuity"
+      ]
+    },
+    {
+      "case": "C1-20",
+      "contrast": "equal-digest-different-full-bytes",
+      "paths": [
+        "TestContractFixtures/C1-20/equal-digest-different-full-bytes"
+      ]
+    },
+    {
+      "case": "C1-25",
+      "contrast": "inventory-continuation-cut-mismatch",
+      "paths": [
+        "TestContractFixtures/C1-25/inventory-continuation-cut-mismatch"
+      ]
+    },
+    {
+      "case": "C1-25",
+      "contrast": "qualified-grant-no-quota",
+      "paths": [
+        "TestContractFixtures/C1-25/qualified-grant-no-quota"
+      ]
+    },
+    {
+      "case": "C1-25",
+      "contrast": "qualified-grant-no-audit",
+      "paths": [
+        "TestContractFixtures/C1-25/qualified-grant-no-audit"
+      ]
+    },
+    {
+      "case": "C1-34",
+      "contrast": "no-start-freshness-expires-only",
+      "paths": [
+        "TestContractFixtures/C1-34/no-start-freshness-expires-only"
+      ]
+    },
+    {
+      "case": "C1-34",
+      "contrast": "retention-expires-only",
+      "paths": [
+        "TestContractFixtures/C1-34/retention-expires-only"
+      ]
+    },
+    {
+      "case": "C1-22",
+      "contrast": "optional-absent",
+      "paths": [
+        "TestContractFixtures/C1-22/optional-absent"
+      ]
+    },
+    {
+      "case": "C1-22",
+      "contrast": "optional-present-empty",
+      "paths": [
+        "TestContractFixtures/C1-22/optional-present-empty"
+      ]
+    },
+    {
+      "case": "C1-22",
+      "contrast": "maximum-body-valid",
+      "paths": [
+        "TestContractFixtures/C1-22/maximum-body-valid"
+      ]
+    },
+    {
+      "case": "C1-22",
+      "contrast": "maximum-body-exceeded",
+      "paths": [
+        "TestContractFixtures/C1-22/maximum-body-exceeded"
+      ]
+    },
+    {
+      "case": "RQ-25",
+      "contrast": "wrong-binding-independent-authority",
+      "paths": [
+        "TestContractFixtures/RQ-25/wrong-binding-independent-authority"
+      ]
+    }
+  ],
+  "tests": [
+    "TestContractFixtures",
+    "TestContractFixtures/C1-01",
+    "TestContractFixtures/C1-02",
+    "TestContractFixtures/C1-03",
+    "TestContractFixtures/C1-04",
+    "TestContractFixtures/C1-05",
+    "TestContractFixtures/C1-05/incomparable",
+    "TestContractFixtures/C1-05/independent-n0-compatible",
+    "TestContractFixtures/C1-05/later-start-fenced",
+    "TestContractFixtures/C1-05/later-start-outside-qualified-fence",
+    "TestContractFixtures/C1-05/later-start-outside-qualified-fence/end-before-start",
+    "TestContractFixtures/C1-05/later-start-outside-qualified-fence/no-fence",
+    "TestContractFixtures/C1-05/no-n0-failed",
+    "TestContractFixtures/C1-05/ordinary-failure",
+    "TestContractFixtures/C1-05/range-fully-covered-across-failure-and-fence",
+    "TestContractFixtures/C1-05/range-partly-outside-failure-and-fence",
+    "TestContractFixtures/C1-05/same-attempt-contradiction",
+    "TestContractFixtures/C1-05/same-attempt-inclusive-edge",
+    "TestContractFixtures/C1-05/separate-attempt",
+    "TestContractFixtures/C1-06",
+    "TestContractFixtures/C1-06/terminal-only-proven-before",
+    "TestContractFixtures/C1-07",
+    "TestContractFixtures/C1-08",
+    "TestContractFixtures/C1-09",
+    "TestContractFixtures/C1-10",
+    "TestContractFixtures/C1-11",
+    "TestContractFixtures/C1-12",
+    "TestContractFixtures/C1-13",
+    "TestContractFixtures/C1-14",
+    "TestContractFixtures/C1-15",
+    "TestContractFixtures/C1-15/first-parent-unknown",
+    "TestContractFixtures/C1-15/query-grant-only",
+    "TestContractFixtures/C1-16",
+    "TestContractFixtures/C1-16/failure-does-not-locate-start",
+    "TestContractFixtures/C1-16/terminal-only-unordered",
+    "TestContractFixtures/C1-17",
+    "TestContractFixtures/C1-17/other-origin",
+    "TestContractFixtures/C1-17/unqualified-issuer",
+    "TestContractFixtures/C1-18",
+    "TestContractFixtures/C1-19",
+    "TestContractFixtures/C1-19/bridge-variants",
+    "TestContractFixtures/C1-19/bridge-variants/before",
+    "TestContractFixtures/C1-19/bridge-variants/crossing",
+    "TestContractFixtures/C1-19/bridge-variants/missing",
+    "TestContractFixtures/C1-19/confirmed-conflict-over-unknown",
+    "TestContractFixtures/C1-19/conflicting-ref",
+    "TestContractFixtures/C1-19/contradictory-bounds",
+    "TestContractFixtures/C1-19/duplicate-ref-inconsistent-bridges",
+    "TestContractFixtures/C1-19/duplicate-ref-inconsistent-occurrence-proofs",
+    "TestContractFixtures/C1-19/duplicate-ref-one-verified-bridge",
+    "TestContractFixtures/C1-19/exact-duplicate",
+    "TestContractFixtures/C1-19/reordered",
+    "TestContractFixtures/C1-19/same-after",
+    "TestContractFixtures/C1-19/same-at",
+    "TestContractFixtures/C1-19/same-before",
+    "TestContractFixtures/C1-19/same-no-start-ref-different-cuts",
+    "TestContractFixtures/C1-19/unbridged",
+    "TestContractFixtures/C1-19/unlinked-candidate",
+    "TestContractFixtures/C1-20",
+    "TestContractFixtures/C1-20/equal-digest-different-full-bytes",
+    "TestContractFixtures/C1-20/qualified-alternate-profile-digest-only",
+    "TestContractFixtures/C1-20/same-commitment-missing-bytes",
+    "TestContractFixtures/C1-20/same-profile-separate-commitment-domains",
+    "TestContractFixtures/C1-20/separate-qualified-commitment-conflict",
+    "TestContractFixtures/C1-20/unqualified-alternate-profile",
+    "TestContractFixtures/C1-21",
+    "TestContractFixtures/C1-22",
+    "TestContractFixtures/C1-22/absent-optional-exceeds-maximum-body",
+    "TestContractFixtures/C1-22/empty-plan-id",
+    "TestContractFixtures/C1-22/extra-octet",
+    "TestContractFixtures/C1-22/invalid-presence",
+    "TestContractFixtures/C1-22/maximum-body-exceeded",
+    "TestContractFixtures/C1-22/maximum-body-valid",
+    "TestContractFixtures/C1-22/maximum-body-with-absent-optional",
+    "TestContractFixtures/C1-22/optional-absent",
+    "TestContractFixtures/C1-22/optional-present-empty",
+    "TestContractFixtures/C1-22/unknown-schema",
+    "TestContractFixtures/C1-23",
+    "TestContractFixtures/C1-23/exact-complete-parent",
+    "TestContractFixtures/C1-23/invalid-parent-frame",
+    "TestContractFixtures/C1-23/match-does-not-create-recovery-authority",
+    "TestContractFixtures/C1-23/missing-expected-parent",
+    "TestContractFixtures/C1-23/missing-presented-parent",
+    "TestContractFixtures/C1-23/parent-binding-missing",
+    "TestContractFixtures/C1-23/same-slot-different-origin",
+    "TestContractFixtures/C1-23/same-slot-different-resource",
+    "TestContractFixtures/C1-23/well-formed-wrong-parent-kind",
+    "TestContractFixtures/C1-23/wrong-acquisition-binding",
+    "TestContractFixtures/C1-24",
+    "TestContractFixtures/C1-24/current-lineage-with-resource-and-tail-proof",
+    "TestContractFixtures/C1-24/failed-terminal-is-not-cleanup-reconciled",
+    "TestContractFixtures/C1-24/old-writer-history-only",
+    "TestContractFixtures/C1-24/qualified-cleanup-payload-conflict-retains-history",
+    "TestContractFixtures/C1-24/same-qc-proven-terminal",
+    "TestContractFixtures/C1-25",
+    "TestContractFixtures/C1-25/changed-immutable-grant-at-release",
+    "TestContractFixtures/C1-25/exact-grant-revoked",
+    "TestContractFixtures/C1-25/inventory-continuation-cut-mismatch",
+    "TestContractFixtures/C1-25/missing-current-present-coverage",
+    "TestContractFixtures/C1-25/old-writer-epoch",
+    "TestContractFixtures/C1-25/qualified-grant-no-audit",
+    "TestContractFixtures/C1-25/qualified-grant-no-quota",
+    "TestContractFixtures/C1-25/release-precedes-request-on-qualified-clock",
+    "TestContractFixtures/C1-25/release-revoked",
+    "TestContractFixtures/C1-25/restore-cache-without-current-head",
+    "TestContractFixtures/C1-25/wrong-result-authority-same-cut",
+    "TestContractFixtures/C1-26",
+    "TestContractFixtures/C1-26/ADMISSION_OPEN",
+    "TestContractFixtures/C1-26/CLEANUP",
+    "TestContractFixtures/C1-26/LEDGER_MUTATION",
+    "TestContractFixtures/C1-26/NEW_OPERATION",
+    "TestContractFixtures/C1-26/RESOURCE_ACQUISITION",
+    "TestContractFixtures/C1-26/STAMP_REFRESH",
+    "TestContractFixtures/C1-27",
+    "TestContractFixtures/C1-27/contradictory-current-proof",
+    "TestContractFixtures/C1-27/qualified-overlap",
+    "TestContractFixtures/C1-27/structural-overlap-retains-conflict",
+    "TestContractFixtures/C1-28",
+    "TestContractFixtures/C1-29",
+    "TestContractFixtures/C1-29/declared-but-undefined-octet",
+    "TestContractFixtures/C1-29/length-unchanged",
+    "TestContractFixtures/C1-30",
+    "TestContractFixtures/C1-31",
+    "TestContractFixtures/C1-32",
+    "TestContractFixtures/C1-32/current-open-claim-from-different-roster",
+    "TestContractFixtures/C1-33",
+    "TestContractFixtures/C1-33/acquisition-claim-consumed",
+    "TestContractFixtures/C1-33/acquisition-claim-unknown",
+    "TestContractFixtures/C1-33/generic-start-and-retry-cannot-admit-cleanup",
+    "TestContractFixtures/C1-33/same-qc-consumed",
+    "TestContractFixtures/C1-33/same-qc-consumption-unknown",
+    "TestContractFixtures/C1-33/same-qc-consumption-unknown-no-read",
+    "TestContractFixtures/C1-33/same-qc-retry-missing-expected-cut",
+    "TestContractFixtures/C1-33/same-qc-retry-missing-n0",
+    "TestContractFixtures/C1-33/same-qc-retry-no-fence",
+    "TestContractFixtures/C1-33/same-qc-retry-no-profile",
+    "TestContractFixtures/C1-33/same-qc-retry-qualified",
+    "TestContractFixtures/C1-33/same-qc-retry-wrong-cut-boundary",
+    "TestContractFixtures/C1-33/same-qc-retry-wrong-cut-epoch",
+    "TestContractFixtures/C1-33/same-qc-unknown-no-read",
+    "TestContractFixtures/C1-33/same-qc-unknown-parent-confirmed",
+    "TestContractFixtures/C1-33/same-qc-unknown-parent-confirmed-no-read",
+    "TestContractFixtures/C1-33/same-qc-unknown-with-read",
+    "TestContractFixtures/C1-34",
+    "TestContractFixtures/C1-34/effect-expires-only",
+    "TestContractFixtures/C1-34/no-start-freshness-expires-only",
+    "TestContractFixtures/C1-34/read-expires-only",
+    "TestContractFixtures/C1-34/retention-expires-only",
+    "TestContractFixtures/C1-35",
+    "TestContractFixtures/C1-35/local-api-error",
+    "TestContractFixtures/C1-35/real-prestart-and-no-start-proof",
+    "TestContractFixtures/C1-36",
+    "TestContractFixtures/C1-36/same-cleanup-authority-version-conflict",
+    "TestContractFixtures/C1-36/single-wrong-parent",
+    "TestContractFixtures/IF-01",
+    "TestContractFixtures/IF-02",
+    "TestContractFixtures/IF-03",
+    "TestContractFixtures/IF-03/strict-parent-binding",
+    "TestContractFixtures/IF-03/strict-parent-binding/exact-complete-parent",
+    "TestContractFixtures/IF-03/strict-parent-binding/invalid-parent-frame",
+    "TestContractFixtures/IF-03/strict-parent-binding/match-does-not-create-recovery-authority",
+    "TestContractFixtures/IF-03/strict-parent-binding/missing-expected-parent",
+    "TestContractFixtures/IF-03/strict-parent-binding/missing-presented-parent",
+    "TestContractFixtures/IF-03/strict-parent-binding/same-slot-different-origin",
+    "TestContractFixtures/IF-03/strict-parent-binding/same-slot-different-resource",
+    "TestContractFixtures/IF-03/strict-parent-binding/well-formed-wrong-parent-kind",
+    "TestContractFixtures/IF-04",
+    "TestContractFixtures/IF-04/manager-replay/observation-2",
+    "TestContractFixtures/IF-04/worker-main/observation-1",
+    "TestContractFixtures/IF-05",
+    "TestContractFixtures/IF-05/different-attempt",
+    "TestContractFixtures/IF-05/different-owner",
+    "TestContractFixtures/IF-06",
+    "TestContractFixtures/IF-06/current-assignment-policy",
+    "TestContractFixtures/IF-06/current-holder",
+    "TestContractFixtures/IF-06/current-writer-epoch",
+    "TestContractFixtures/IF-07",
+    "TestContractFixtures/IF-07/different-full-frames",
+    "TestContractFixtures/IF-07/digest-only",
+    "TestContractFixtures/IF-07/missing-result-domain-stays-unresolved",
+    "TestContractFixtures/IF-07/rejected-attachment",
+    "TestContractFixtures/IF-07/same-digest-different-result-domain",
+    "TestContractFixtures/IF-08",
+    "TestContractFixtures/IF-09",
+    "TestContractFixtures/IF-10",
+    "TestContractFixtures/IF-11",
+    "TestContractFixtures/IF-11/component-not-character-prefix",
+    "TestContractFixtures/IF-11/different-realm",
+    "TestContractFixtures/IF-11/single-component-cam-vs-camera",
+    "TestContractFixtures/IF-12",
+    "TestContractFixtures/IF-12/current-complete",
+    "TestContractFixtures/IF-12/missing-side",
+    "TestContractFixtures/IF-12/same-revision-different-lineage",
+    "TestContractFixtures/IF-12/stale",
+    "TestContractFixtures/IF-13",
+    "TestContractFixtures/IF-13/contradictory-current-proof",
+    "TestContractFixtures/IF-13/qualified-overlap",
+    "TestContractFixtures/IF-13/structural-overlap-retains-conflict",
+    "TestContractFixtures/IF-14",
+    "TestContractFixtures/IF-15",
+    "TestContractFixtures/IF-15/no-case-folding",
+    "TestContractFixtures/IF-15/unresolved-scope",
+    "TestContractFixtures/IF-16",
+    "TestContractFixtures/IF-17",
+    "TestContractFixtures/IF-17/reserved-flags",
+    "TestContractFixtures/IF-17/undefined-body-octet",
+    "TestContractFixtures/IF-17/unknown-kind",
+    "TestContractFixtures/IF-18",
+    "TestContractFixtures/IF-18/contract",
+    "TestContractFixtures/IF-18/encoding",
+    "TestContractFixtures/IF-18/nested-scope",
+    "TestContractFixtures/IF-18/schema",
+    "TestContractFixtures/IF-19",
+    "TestContractFixtures/IF-19/reversed-nested-length",
+    "TestContractFixtures/IF-19/reversed-scope-length",
+    "TestContractFixtures/IF-19/truncated",
+    "TestContractFixtures/IF-20",
+    "TestContractFixtures/IF-20/empty-path",
+    "TestContractFixtures/IF-20/maximum-path",
+    "TestContractFixtures/IF-20/oversized-path",
+    "TestContractFixtures/IF-21",
+    "TestContractFixtures/IF-21/64-bytes",
+    "TestContractFixtures/IF-21/65-bytes",
+    "TestContractFixtures/IF-21/one-byte",
+    "TestContractFixtures/IF-21/trailing-hyphen",
+    "TestContractFixtures/IF-21/zero-bytes",
+    "TestContractFixtures/IF-22",
+    "TestContractFixtures/IF-22/combining",
+    "TestContractFixtures/IF-22/non-ascii",
+    "TestContractFixtures/IF-22/overlong",
+    "TestContractFixtures/IF-22/truncated-utf8",
+    "TestContractFixtures/IF-23",
+    "TestContractFixtures/IF-23/acquisition-with-parent",
+    "TestContractFixtures/IF-23/cleanup-with-no-parent",
+    "TestContractFixtures/IF-24",
+    "TestContractFixtures/IF-24/missing-typed-cleanup-parent",
+    "TestContractFixtures/IF-24/present-empty-parent",
+    "TestContractFixtures/IF-24/unknown-presence-tag",
+    "TestContractFixtures/IF-25",
+    "TestContractFixtures/IF-25/unknown-effect-class",
+    "TestContractFixtures/IF-25/unknown-kind",
+    "TestContractFixtures/IF-25/zero-effect-class",
+    "TestContractFixtures/IF-25/zero-kind",
+    "TestContractFixtures/IF-26",
+    "TestContractFixtures/IF-26/acquisition-full-frame",
+    "TestContractFixtures/IF-26/cleanup-full-frame",
+    "TestContractFixtures/IF-26/scope-full-frame",
+    "TestContractFixtures/IF-27",
+    "TestContractFixtures/IF-28",
+    "TestContractFixtures/RQ-01",
+    "TestContractFixtures/RQ-02",
+    "TestContractFixtures/RQ-03",
+    "TestContractFixtures/RQ-04",
+    "TestContractFixtures/RQ-05",
+    "TestContractFixtures/RQ-06",
+    "TestContractFixtures/RQ-06/failure-only",
+    "TestContractFixtures/RQ-06/prestart-and-independent-cut",
+    "TestContractFixtures/RQ-07",
+    "TestContractFixtures/RQ-08",
+    "TestContractFixtures/RQ-08/both-expired",
+    "TestContractFixtures/RQ-08/effect-expired",
+    "TestContractFixtures/RQ-08/read-expired",
+    "TestContractFixtures/RQ-09",
+    "TestContractFixtures/RQ-10",
+    "TestContractFixtures/RQ-10/lookup-cut-missing",
+    "TestContractFixtures/RQ-10/lookup-cut-not-current",
+    "TestContractFixtures/RQ-10/lookup-version-missing",
+    "TestContractFixtures/RQ-10/lookup-version-unsupported",
+    "TestContractFixtures/RQ-11",
+    "TestContractFixtures/RQ-11/durable-registration-recovered",
+    "TestContractFixtures/RQ-11/register-response-lost",
+    "TestContractFixtures/RQ-12",
+    "TestContractFixtures/RQ-13",
+    "TestContractFixtures/RQ-14",
+    "TestContractFixtures/RQ-14/authoritative-result-miss",
+    "TestContractFixtures/RQ-14/no-actual-start-proof",
+    "TestContractFixtures/RQ-14/result-unavailable",
+    "TestContractFixtures/RQ-15",
+    "TestContractFixtures/RQ-16",
+    "TestContractFixtures/RQ-17",
+    "TestContractFixtures/RQ-17/positively-excluded",
+    "TestContractFixtures/RQ-17/unverified",
+    "TestContractFixtures/RQ-18",
+    "TestContractFixtures/RQ-19",
+    "TestContractFixtures/RQ-19/held",
+    "TestContractFixtures/RQ-19/preserve-independent-closed",
+    "TestContractFixtures/RQ-20",
+    "TestContractFixtures/RQ-21",
+    "TestContractFixtures/RQ-22",
+    "TestContractFixtures/RQ-22/completeness",
+    "TestContractFixtures/RQ-22/durable-readback",
+    "TestContractFixtures/RQ-22/exact-scope",
+    "TestContractFixtures/RQ-22/freshness",
+    "TestContractFixtures/RQ-22/holders",
+    "TestContractFixtures/RQ-22/old-writer-fence",
+    "TestContractFixtures/RQ-22/restore-external",
+    "TestContractFixtures/RQ-23",
+    "TestContractFixtures/RQ-24",
+    "TestContractFixtures/RQ-24/cp-dispatch-ack",
+    "TestContractFixtures/RQ-24/different-key",
+    "TestContractFixtures/RQ-24/worker-local-stop",
+    "TestContractFixtures/RQ-25",
+    "TestContractFixtures/RQ-25/wrong-binding-independent-authority",
+    "TestContractFixtures/RQ-26",
+    "TestContractFixtures/RQ-26/after",
+    "TestContractFixtures/RQ-26/at",
+    "TestContractFixtures/RQ-26/before",
+    "TestContractFixtures/RQ-26/different-incarnation-proof",
+    "TestContractFixtures/RQ-26/straddles",
+    "TestContractFixtures/RQ-27",
+    "TestContractFixtures/RQ-27/required-binding",
+    "TestContractFixtures/RQ-27/version",
+    "TestContractFixtures/RQ-28",
+    "TestContractFixtures/RQ-28/qualified-current-read-retains-independent-history",
+    "TestContractFixtures/UH-01",
+    "TestContractFixtures/UH-02",
+    "TestContractFixtures/UH-02/current-read-authority",
+    "TestContractFixtures/UH-02/exclusive-cut",
+    "TestContractFixtures/UH-02/no-authority",
+    "TestContractFixtures/UH-03",
+    "TestContractFixtures/UH-03/same-revoked-grant-cannot-confer-open",
+    "TestContractFixtures/UH-04",
+    "TestContractFixtures/UH-05",
+    "TestContractFixtures/UH-06",
+    "TestContractFixtures/UH-07",
+    "TestContractFixtures/UH-08",
+    "TestContractFixtures/UH-09",
+    "TestContractFixtures/UH-09/lookup-timeout",
+    "TestContractFixtures/UH-09/operator-signed-failure",
+    "TestContractFixtures/UH-09/retry-budget-exhausted",
+    "TestContractFixtures/UH-10",
+    "TestContractFixtures/UH-10/control-plane-ack-only",
+    "TestContractFixtures/UH-10/external-resource-live-only",
+    "TestContractFixtures/UH-10/restore-stale-positive",
+    "TestContractFixtures/UH-11",
+    "TestContractFixtures/UH-11/unauthenticated-miss",
+    "TestContractFixtures/UH-11/unverified-no-start",
+    "TestContractFixtures/UH-12",
+    "TestContractFixtures/UH-13",
+    "TestContractFixtures/UH-14",
+    "TestContractFixtures/UH-14/invalid-key",
+    "TestContractFixtures/UH-14/missing-binding",
+    "TestContractFixtures/UH-14/unknown-version",
+    "TestContractFixtures/UH-15",
+    "TestContractFixtures/UH-15/expiry-only",
+    "TestContractFixtures/UH-15/revoked-and-expired",
+    "TestContractFixtures/UH-15/wrong-purpose",
+    "TestContractFixtures/UH-16",
+    "TestContractFixtures/UH-17",
+    "TestContractFixtures/UH-17/different-original-cannot-clear-hold",
+    "TestContractFixtures/UH-18",
+    "TestContractFixtures/UH-19",
+    "TestContractFixtures/UH-19/independent-close",
+    "TestContractFixtures/UH-19/not-current",
+    "TestContractFixtures/UH-19/open-for-different-roster",
+    "TestContractFixtures/UH-19/roster-revision-moved",
+    "TestContractFixtures/UH-19/unresolved-overlap",
+    "TestContractFixtures/UH-20",
+    "TestContractFixtures/UH-20/closed-policy-unproven",
+    "TestContractFixtures/UH-21",
+    "TestContractFixtures/UH-21/different-origin",
+    "TestContractFixtures/UH-21/grant-expired",
+    "TestContractFixtures/UH-21/outer-deadline-unknown",
+    "TestContractFixtures/UH-21/wrong-holder",
+    "TestContractFixtures/UH-21/wrong-verb",
+    "TestContractFixtures/UH-22",
+    "TestContractFixtures/UH-22/exact-read",
+    "TestContractFixtures/UH-22/new-operation-id",
+    "TestContractFixtures/UH-22/replacement-with-unknown-continuity",
+    "TestContractFixtures/UH-22/replacement-with-unresolved-predecessor",
+    "TestContractFixtures/UH-22/successor-without-independent-policy",
+    "TestContractFixtures/UH-22/unconditional-retry",
+    "TestContractFixtures/UH-23",
+    "TestContractFixtures/UH-23/scope-proof-conflict-independent-of-arrival",
+    "TestContractFixtures/UH-23/scope-proof-incomplete",
+    "TestContractFixtures/UH-23/scope-proof-missing",
+    "TestContractFixtures/UH-23/scope-proof-prospective-view-from-old-gate",
+    "TestContractFixtures/UH-23/scope-proof-stale-catalog-revision",
+    "TestContractFixtures/UH-23/scope-proof-wrong-holder",
+    "TestContractFixtures/UH-23/scope-proof-wrong-incarnation",
+    "TestContractFixtures/UH-23/scope-proof-wrong-right-hand-key",
+    "TestContractFixtures/UH-24",
+    "TestContractFixtures/UH-24/authenticated-miss",
+    "TestContractFixtures/UH-24/lookup-unavailable",
+    "TestContractFixtures/UH-24/old-miss",
+    "TestContractFixtures/UH-25",
+    "TestContractFixtures/UH-26"
+  ]
+}
